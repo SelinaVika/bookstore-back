@@ -1,0 +1,182 @@
+[
+  {
+    "title": "Электроника",
+    "slug": "electronics",
+    "children": [
+      {
+        "title": "Смартфоны и гаджеты",
+        "slug": "smartphones-and-gadgets",
+        "children": [
+          {
+            "title": "Смартфоны",
+            "slug": "smartphones"
+          },
+          {
+            "title": "Умные часы",
+            "slug": "smartwatches"
+          },
+          {
+            "title": "Фитнес-браслеты",
+            "slug": "fitness-trackers"
+          }
+        ]
+      },
+      {
+        "title": "Компьютеры и комплектующие",
+        "slug": "computers-and-components",
+        "children": [
+          {
+            "title": "Ноутбуки",
+            "slug": "laptops"
+          },
+          {
+            "title": "Видеокарты",
+            "slug": "video-cards"
+          },
+          {
+            "title": "Процессоры",
+            "slug": "processors"
+          }
+        ]
+      },
+      {
+        "title": "Телевизоры и аудио",
+        "slug": "tvs-and-audio",
+        "children": [
+          {
+            "title": "Телевизоры",
+            "slug": "tvs"
+          },
+          {
+            "title": "Наушники",
+            "slug": "headphones"
+          },
+          {
+            "title": "Акустические системы",
+            "slug": "speakers"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Одежда и обувь",
+    "slug": "clothing-and-shoes",
+    "children": [
+      {
+        "title": "Мужская одежда",
+        "slug": "mens-clothing",
+        "children": [
+          {
+            "title": "Футболки",
+            "slug": "t-shirts"
+          },
+          {
+            "title": "Рубашки",
+            "slug": "shirts"
+          },
+          {
+            "title": "Брюки",
+            "slug": "pants"
+          }
+        ]
+      },
+      {
+        "title": "Женская одежда",
+        "slug": "womens-clothing",
+        "children": [
+          {
+            "title": "Платья",
+            "slug": "dresses"
+          },
+          {
+            "title": "Юбки",
+            "slug": "skirts"
+          },
+          {
+            "title": "Блузки",
+            "slug": "blouses"
+          }
+        ]
+      },
+      {
+        "title": "Обувь",
+        "slug": "shoes",
+        "children": [
+          {
+            "title": "Кроссовки",
+            "slug": "sneakers"
+          },
+          {
+            "title": "Ботинки",
+            "slug": "boots"
+          },
+          {
+            "title": "Туфли",
+            "slug": "shoes-for-men-and-women"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Книги",
+    "slug": "books",
+    "children": [
+      {
+        "title": "Художественная литература",
+        "slug": "fiction",
+        "children": [
+          {
+            "title": "Романы",
+            "slug": "novels"
+          },
+          {
+            "title": "Фантастика",
+            "slug": "science-fiction"
+          },
+          {
+            "title": "Фэнтези",
+            "slug": "fantasy"
+          }
+        ]
+      },
+      {
+        "title": "Научная литература",
+        "slug": "non-fiction",
+        "children": [
+          {
+            "title": "История",
+            "slug": "history"
+          },
+          {
+            "title": "Наука",
+            "slug": "science"
+          },
+          {
+            "title": "Психология",
+            "slug": "psychology"
+          }
+        ]
+      },
+      {
+        "title": "Детская литература",
+        "slug": "childrens-books",
+        "children": [
+          {
+            "title": "Сказки",
+            "slug": "fairy-tales"
+          },
+          {
+            "title": "Приключения",
+            "slug": "adventures"
+          },
+          {
+            "title": "Развивающие книги",
+            "slug": "educational-books"
+          }
+        ]
+      }
+    ]
+  }
+]

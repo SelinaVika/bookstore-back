@@ -1,0 +1,8 @@
+# npm
+build
+node_modules
+package-lock.json
+prisma/books.db
+*.log
+*.gz
+.env

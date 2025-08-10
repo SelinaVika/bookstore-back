@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2020", // Or a more recent version
+    "module": "NodeNext", // Or "ESNext" if using a bundler
+    "moduleResolution": "NodeNext",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": "dist" // Where compiled JavaScript files will be placed
+  },
+  "include": ["src/**/*"], //  Adjust to your source code directory
+  "exclude": ["node_modules"]
+}

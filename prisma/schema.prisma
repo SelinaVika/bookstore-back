@@ -1,0 +1,203 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextSearch"]
+}
+
+datasource db {
+  // provider  = "postgresql"
+  // url       = env("POSTGRES_PRISMA_URL")
+  // directUrl = env("POSTGRES_URL_NON_POOLING")
+  provider = "sqlite"
+  url      = "file:./books.db"
+}
+
+model Product {
+  id          Int                    @id @default(autoincrement())
+  slug        String                 @unique
+  title       String
+  price       Float
+  stock       Int                    @default(0)
+  description String?
+  rating      Int?
+  active      Boolean                @default(false)
+  trash       Boolean                @default(false)
+  createdAt   DateTime               @default(now()) @map(name: "created_at")
+  updatedAt   DateTime               @updatedAt @map(name: "updated_at")
+  images      Image[]
+  reviews     Review[]
+  userId      String?
+  authors     AuthorsByProducts[]
+  categories  CategoriesOnProducts[]
+  tags        TagsOnProducts[]
+  OrderItem   OrderItem[]
+  User        User?                  @relation(fields: [userId], references: [id])
+
+  @@map("products")
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  productId Int      @map(name: "product_id")
+  authorId  String
+  importId  String?  @unique
+  text      String
+  trash     Boolean? @default(false)
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  likes     Like[]
+
+  @@map("reviews")
+}
+
+model Like {
+  id       String @id @default(cuid())
+  userId   String
+  reviewId Int
+  user     User   @relation(fields: [userId], references: [id])
+  review   Review @relation(fields: [reviewId], references: [id])
+
+  @@unique([userId, reviewId])
+  @@map("likes")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  login         String    @unique
+  phone         String?   @unique
+  email         String    @unique // optional, facebook
+  role          String    @default("user")
+  password      String?
+  emailVerified DateTime? @map("email_verified")
+  image         String?
+  bgImage       String?   @map("bg_image")
+  primaryColor  String?   @map(name: "primary_color")
+  createdAt     DateTime  @default(now()) @map(name: "created_at")
+  updatedAt     DateTime  @updatedAt @map(name: "updated_at")
+  reviews       Review[]
+  likes         Like[]
+  wishlist      Product[]
+  orders        Order[]
+
+  @@map("users")
+}
+
+model Banner {
+  id        Int      @id @default(autoincrement())
+  image     String?
+  title     String?
+  link      String?
+  disc      String?
+  active    Boolean  @default(false)
+  trash     Boolean  @default(false)
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@map("banners")
+}
+
+model Image {
+  id        Int      @id @default(autoincrement())
+  productId Int      @map(name: "product_id")
+  link      String
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+  product   Product  @relation(fields: [productId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("images")
+}
+
+model Author {
+  id        Int                 @id @default(autoincrement())
+  productId Int                 @map(name: "product_id")
+  name      String
+  createdAt DateTime            @default(now()) @map(name: "created_at")
+  updatedAt DateTime            @updatedAt @map(name: "updated_at")
+  products  AuthorsByProducts[]
+
+  @@map("authors")
+}
+
+model AuthorsByProducts {
+  product   Product @relation(fields: [productId], references: [id])
+  productId Int
+  author    Author  @relation(fields: [authorId], references: [id])
+  authorId  Int
+
+  @@id([productId, authorId])
+  @@map("authors_on_products")
+}
+
+model Category {
+  id        Int                    @id @default(autoincrement())
+  slug      String
+  parentId  Int?                   @map(name: "parent_id")
+  title     String
+  parent    Category?              @relation("CategoryChilds", fields: [parentId], references: [id])
+  children  Category[]             @relation("CategoryChilds")
+  products  CategoriesOnProducts[]
+  createdAt DateTime               @default(now()) @map(name: "created_at")
+  updatedAt DateTime               @updatedAt @map(name: "updated_at")
+
+  @@map("categories")
+}
+
+model CategoriesOnProducts {
+  product    Product  @relation(fields: [productId], references: [id])
+  productId  Int
+  category   Category @relation(fields: [categoryId], references: [id])
+  categoryId Int
+
+  @@id([productId, categoryId])
+  @@map("categories_on_products")
+}
+
+model TagsOnProducts {
+  product   Product @relation(fields: [productId], references: [id])
+  productId Int
+  tag       Tag     @relation(fields: [tagId], references: [id])
+  tagId     Int
+
+  @@id([productId, tagId])
+  @@map("tags_on_products")
+}
+
+model Tag {
+  id        Int              @id @default(autoincrement())
+  slug      String
+  name      String
+  products  TagsOnProducts[]
+  createdAt DateTime         @default(now()) @map(name: "created_at")
+  updatedAt DateTime         @updatedAt @map(name: "updated_at")
+
+  @@map("tags")
+}
+
+model Order {
+  id        Int         @id @default(autoincrement())
+  userId    String
+  user      User        @relation(fields: [userId], references: [id])
+  items     OrderItem[]
+  total     Float       @default(0)
+  status    String      @default("PENDING")
+  createdAt DateTime    @default(now()) @map(name: "created_at")
+  updatedAt DateTime    @updatedAt @map(name: "updated_at")
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id        Int      @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  quantity  Int      @default(1)
+  price     Float // цена на момент заказа
+  product   Product  @relation(fields: [productId], references: [id])
+  order     Order    @relation(fields: [orderId], references: [id])
+  createdAt DateTime @default(now()) @map(name: "created_at")
+  updatedAt DateTime @updatedAt @map(name: "updated_at")
+
+  @@map("order_items")
+}
